@@ -1,0 +1,6 @@
+{
+  "name": "Nusantara Quest",
+  "description": "Gim kuis edukatif interaktif yang merayakan kekayaan budaya Indonesia dalam kategori Kuliner, Busana, Alat Musik, dan Tari dengan nuansa Batik tradisional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

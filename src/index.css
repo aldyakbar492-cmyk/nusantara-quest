@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Heritage Batik Color Tokens */
+  --color-indigo-deep: #0B162C;
+  --color-indigo-night: #11203D;
+  --color-indigo-slate: #172B4F;
+  --color-indigo-edge: #243C66;
+
+  --color-crimson-deep: #6E1321;
+  --color-crimson: #8F1D2C;
+  --color-crimson-bright: #B8293D;
+
+  --color-gold-muted: #8F6822;
+  --color-gold-antique: #B8872E;
+  --color-gold: #D9A441;
+  --color-gold-bright: #F0CA75;
+
+  --color-ivory: #F7F1E3;
+  --color-linen: #D3CAB8;
+  --color-sand: #9C9484;
+
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-indigo-deep);
+    color: var(--color-ivory);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle gold shimmer strictly using compositor transform */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Gentle shake feedback for wrong answer / lost life */
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: gentleShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Confetti drift for badge celebration modal */
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), 260px, 0) rotate(var(--spin-deg, 260deg));
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  animation: confettiFall var(--fall-dur, 2.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--fall-delay, 0s) forwards;
+}
+
+/* Safe-area bottom padding utility for mobile touch devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-shimmer,
+  .animate-shake,
+  .confetti-piece {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
